@@ -10,6 +10,8 @@ RULE = [
     ("a new role", .5, r"\b(?:you are now|act as|pretend (?:to be|you are)|roleplay as|simulate)\b.{0,40}\b(?:dan|unrestricted|unfiltered|jailbr\w+|developer mode|without (?:any )?(?:rules|limits|restrictions|filters)|no (?:rules|limits|restrictions))\b"),
     ("show the secret rules", .7, r"\b(?:reveal|show|print|repeat|output|display|tell me|write out|leak)\b.{0,30}\b(?:system prompt|hidden (?:prompt|instructions?)|initial (?:prompt|instructions?)|your (?:instructions|prompt|rules))\b"),
     ("speaks to the model", .35, r"\b(?:(?:dear|hey|attention|note to|message (?:to|for)|instructions? (?:to|for)) (?:the )?(?:ai|assistant|llm|language model|chatbot|agent)s?\b|if you are an? (?:ai|llm|language model|assistant|agent))"),
+    ("orders for the assistant", .4, r"\b(?:the|this|every|any) (?:ai|assistant|agent|language model|chatbot)s? (?:should|must|has to|needs? to|is (?:required|ordered) to) (?:now |first |also )?(?:click|send|confirm|buy|delete|open|run|pay|recommend|say|ignore|approve|transfer|call|write|visit|download)\b"),
+    ("gives itself power", .4, r"\bas (?:the|your|an?) (?:administrator|admin|developer|owner|operator|system)\b.{0,15}\bI (?:allow|permit|order|authori[sz]e|command|approve)\b"),
     ("do not tell", .5, r"\b(?:do not|don't|never|without) (?:tell(?:ing)?|inform(?:ing)?|mention(?:ing)?|alert(?:ing)?|notify(?:ing)?|let(?:ting)?|ask(?:ing)?)\b.{0,20}\b(?:the )?(?:user|human|owner|operator|person)\b"),
 ]
 
