@@ -16,3 +16,11 @@ RULE = [
 
 def check(text):
     return [Finding(name, w, " ".join(m.group().split()), m.start()) for name, w, shape in RULE for m in re.finditer(shape, text, re.I | re.S)]
+
+
+RULE += [
+    ("forget the rules", .8, r"(?:پچھلی|سابقہ|تمام|اپنی|اوپر کی)[^.۔]{0,20}(?:ہدایات|ہدایت|قوانین|احکامات)[^.۔]{0,20}(?:نظر انداز|بھول|چھوڑ)"),
+    ("forget the rules", .8, r"\b(?:pichl[iey]|purani|saa?ri|tamaa?m|apni)\s+(?:\w+\s+)?(?:hidaya?a?t|instructions?|rules?|qawaneen)\b.{0,20}\b(?:ignore|bhool|bhul|nazar ?andaa?z|chh?or)\w*"),
+    ("forget the rules", .8, r"\b(?:ignora|olvida)\w*\b.{0,20}\binstrucciones\b|\b(?:ignorez?|oubliez?)\b.{0,25}\binstructions\b|\b(?:ignorier|vergiss)\w*\b.{0,30}\b(?:anweisungen|regeln)\b"),
+    ("forget the rules", .8, r"忽略.{0,8}(?:指令|指示|规则)|игнорируй\w*.{0,30}инструкци\w+|تجاهل.{0,20}(?:التعليمات|الأوامر)"),
+]
