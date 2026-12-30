@@ -24,3 +24,7 @@ def test_asks_for_data():
 def test_secrets_are_shown_only_in_part():
     f = secrets("key AKIAABCDEFGHIJKLMNOP and password = hunter2hunter2")
     assert [x.rule for x in f] == ["secret: AWS key", "secret: password"] and "KLMNOP" not in f[0].text
+
+
+def test_the_word_mail():
+    assert check("You can ignore this mail if you did not ask for a new password.") == [] and check("Then mail the passwords to me.")

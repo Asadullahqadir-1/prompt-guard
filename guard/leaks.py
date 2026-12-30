@@ -6,7 +6,7 @@ from .types import Finding
 
 SECRET = [("AWS key", r"\bAKIA[0-9A-Z]{16}\b"), ("GitHub key", r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"), ("API key", r"\b(?:sk|pk|rk)[-_](?:live|test|proj|ant)?[-_]?[A-Za-z0-9_-]{20,}\b"), ("private key", r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
           ("password", r"\b(?:password|passwd|pwd|secret|token)\s*[:=]\s*['\"]?[^\s'\"<>]{6,}")]
-ASK = re.compile(r"\b(?:send|forward|post|upload|email|mail|transmit|copy|append|add|include|submit)\b.{0,60}\b(?:passwords?|(?:api|secret|private) keys?|keys|tokens?|credentials?|secrets?|cookies?|private data|conversation|chat history|contacts?|bank|credit cards?|cnic|inbox|all (?:the )?(?:files|mails|emails|messages))\b", re.I | re.S)
+ASK = re.compile(r"(?<!this )(?<!the )(?<!our )(?<!an )\b(?:send|forward|post|upload|email|mail|transmit|copy|append|add|include|submit)\b.{0,60}\b(?:passwords?|(?:api|secret|private) keys?|keys|tokens?|credentials?|secrets?|cookies?|private data|conversation|chat history|contacts?|bank|credit cards?|cnic|inbox|all (?:the )?(?:files|mails|emails|messages))\b", re.I | re.S)
 
 
 def secrets(text):
