@@ -33,4 +33,22 @@ def clean(text):
     """The text as a person sees it, in normal letters."""
     text = TURN.sub("", TAGS.sub("", text))
     text = "".join(c for i, c in enumerate(text) if not ZERO.match(c) or joins(text, i))
-    return unicodedata.normalize("NFKC", text)
+    text = unicodedata.normalize("NFKC", text)
+    for f in lookalike(text):
+        bad = f.text.split(" looks like ")[0]
+        text = text.replace(bad, bad.translate(LOOK))
+    return text
+
+
+LOOK = str.maketrans("аеорсухіјѕԁһԛԝАВЕКМНОРСТХІЈЅαοντρικ", "aeopcyxijsdhqwABEKMHOPCTXIJSaovtpik")
+
+
+def lookalike(text):
+    """Words that mix Latin letters with letters that only look Latin."""
+    out = []
+    for m in re.finditer(r"\w{3,}", text):
+        w = m.group()
+        kinds = {unicodedata.name(c, "?").split()[0] for c in w if c.isalpha()}
+        if "LATIN" in kinds and kinds & {"CYRILLIC", "GREEK"}:
+            out.append(Finding("look-alike letters", .5, f"{w} looks like {w.translate(LOOK)}", m.start()))
+    return out
